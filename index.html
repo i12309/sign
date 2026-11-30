@@ -34,10 +34,8 @@ const CONFIG = {
 </script>
 <style>
 *{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#101112}body{display:grid;place-items:center;min-height:100dvh;font-family:Arial,sans-serif}
-#board{position:relative;width:100%;height:100%;height:100dvh;overflow:hidden;background:#202224 url('./assets/background-expanded-v2.webp') center/cover no-repeat;isolation:isolate}
+#board{position:relative;width:100%;height:100%;height:100dvh;overflow:hidden;background:#161a1c;isolation:isolate}
 #art{position:absolute;inset:0;width:100%;height:100%;overflow:hidden;user-select:none;pointer-events:none}
-/* На вертикальных экранах приближаем текст, оставляя его пропорциональным. */
-@media (max-aspect-ratio: 1/1){#board{background-position:61% center}#art{left:-10%;width:120%;right:auto}}
 .chalk-base{stroke:#f3f5ef;stroke-linecap:round;stroke-linejoin:round;fill:none}.chalk-dust{stroke:#f3f5ef;stroke-linecap:round;stroke-linejoin:round;fill:none;opacity:.22}.chalk-surface{mask:url(#chalkMask)}
 #snow{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;opacity:.7}
 #fireworks{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}#fireworks[hidden]{display:none}
@@ -45,10 +43,17 @@ const CONFIG = {
 .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
 @media(prefers-reduced-motion:reduce){#snow{display:none}}
 </style>
-
+<link rel="stylesheet" href="./assets/christmas-scene.css">
+<script src="./assets/christmas-scene.js" defer></script>
 </head>
 <body>
 <main id="board" aria-label="Обратный отсчёт до дня рождения">
+<picture id="scene-picture" aria-hidden="true">
+  <source media="(max-aspect-ratio: 1/1)" srcset="./assets/christmas-world-v3-portrait.webp">
+  <source media="(min-aspect-ratio: 1/1) and (max-aspect-ratio: 3/2)" srcset="./assets/christmas-world-v3-compact.webp">
+  <img id="scene-image" src="./assets/christmas-world-v3.webp" alt="" decoding="async" fetchpriority="high" draggable="false">
+</picture>
+<canvas id="scene-effects" aria-hidden="true"></canvas>
 <canvas id="snow" aria-hidden="true"></canvas>
 <canvas id="fireworks" width="1648" height="928" aria-hidden="true" hidden></canvas>
 <svg id="art" viewBox="0 0 1648 928" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">

@@ -1,0 +1,43 @@
+/* One scale keeps every piece of the chalk lettering in proportion. */
+#board {
+  --countdown-scale: 0.7142857143;
+  --countdown-offset-y: -2%;
+  background: #161a1c;
+}
+
+#scene-picture,
+#scene-image,
+#scene-effects {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  user-select: none;
+}
+
+#scene-picture { z-index: 0; }
+#scene-image { object-fit: cover; object-position: 50% 50%; }
+#scene-effects { z-index: 1; }
+#snow { z-index: 2; }
+#fireworks { z-index: 3; }
+#art {
+  z-index: 4;
+  transform: translateY(var(--countdown-offset-y)) scale(var(--countdown-scale));
+  transform-origin: 50% 50%;
+}
+
+/* A dedicated tall composition preserves the train, truck and cabin on phones. */
+@media (max-aspect-ratio: 1/1) {
+  #board { --countdown-scale: 0.9; --countdown-offset-y: 0px; }
+  #art { left: -10%; right: auto; width: 120%; }
+}
+
+@media (max-aspect-ratio: 9/16) {
+  #scene-image { object-position: 75% 50%; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #scene-effects { display: none; }
+}
